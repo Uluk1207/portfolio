@@ -1,0 +1,238 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@portfolio.ru",
+      "password": "$2a$10$9O16d4/3Rk983ZrpL7.mg.bsdfzrEr3MFU7p6xT51QqrId5RkoHwK",
+      "role": "admin",
+      "created_at": "2026-05-27T08:08:40.890Z",
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "email": "stud@oshtu.kg",
+      "password": "$2a$10$cn.CFYDd3mhA6CJhUb7SwuwpQLuDQlyFuLH6ROjggMebA2pSfSQG6",
+      "role": "student",
+      "is_active": 1,
+      "created_at": "2026-05-27T08:09:30.976Z"
+    },
+    {
+      "id": 3,
+      "email": "stud1@oshtu.kg",
+      "password": "$2a$10$uLL4t5BX7hXzQTJhpSFm7.slqtaCo5kG6kgWSLVxSCV8If3TTxlVi",
+      "role": "student",
+      "is_active": 1,
+      "created_at": "2026-05-27T08:15:05.827Z"
+    },
+    {
+      "id": 4,
+      "email": "ass@oshtu.kg",
+      "password": "$2a$10$m3v9HXGCr.bQseatHl30xuDBLbXRU4Vf9h4.YAJwuhCIHD9NTMEyq",
+      "role": "student",
+      "is_active": 1,
+      "created_at": "2026-05-28T09:24:59.750Z"
+    }
+  ],
+  "profiles": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "full_name": "Окуганов Студентбек",
+      "bio": "afdagasg",
+      "phone": "0777 77 77 77",
+      "city": "Ош",
+      "github": "fdfb",
+      "linkedin": "bsdfbsdb",
+      "telegram": "sdfbsdf",
+      "photo": "/uploads/photo_2_1779869586959.png"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "full_name": "Иванов Иван",
+      "bio": "тир ррпмло ргп лор гр ",
+      "phone": "0555 55 55 55",
+      "city": "Бишкек",
+      "github": "etrwth",
+      "linkedin": "rhery",
+      "telegram": "rtherh",
+      "photo": "/uploads/photo_3_1779869971328.png"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "full_name": "Асанов Усон",
+      "photo": "/uploads/photo_4_1779960439555.png"
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "institution": "ОшТУ",
+      "specialty": "Программист",
+      "course": "1",
+      "year_start": "2021",
+      "year_end": "2025"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "institution": "ОшТУ",
+      "specialty": "Программист",
+      "course": "1",
+      "year_start": "2020",
+      "year_end": "2024"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "institution": "ОшТУ",
+      "specialty": "Программист",
+      "course": "1",
+      "year_start": "2021",
+      "year_end": "2024"
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "name": "С++",
+      "category": "programming",
+      "level": "100"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "name": "С++",
+      "category": "programming",
+      "level": "70"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "name": "С++",
+      "category": "programming",
+      "level": "100"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "title": "СУБД",
+      "description": "dfd asasvasvasd",
+      "type": "diploma",
+      "technologies": "asdvas ",
+      "url": "sdfva sfd",
+      "created_at": "2026-05-27T08:10:36.912Z"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "title": "СУБД",
+      "description": "sdgsrtn ryjeyj eryj",
+      "type": "lab",
+      "technologies": "rdtjrj",
+      "url": "r yjdryjdr",
+      "created_at": "2026-05-27T08:16:25.394Z"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "title": "СУБД",
+      "description": "xg d sdrdrr",
+      "type": "diploma",
+      "technologies": "dfbdf",
+      "url": "dhdfh",
+      "created_at": "2026-05-28T09:26:06.382Z"
+    }
+  ],
+  "achievements": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "title": "Java",
+      "type": "certificate",
+      "date": "2026-05-20",
+      "description": "dfbdfdfsdf"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "title": "Java",
+      "type": "certificate",
+      "date": "2026-05-21",
+      "description": "dxgnsf rt erj eryj"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "title": "Java",
+      "type": "certificate",
+      "date": "2026-05-28",
+      "description": "xghf sdhsd"
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "company": "ОшТУ",
+      "position": "fbfb",
+      "type": "internship",
+      "date_start": "2026-02",
+      "date_end": "2026-05",
+      "description": "f dg sergsrg"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "company": "ОшТУ",
+      "position": "fbfb",
+      "type": "internship",
+      "date_start": "2026-01",
+      "date_end": "2026-05",
+      "description": "jvkgh"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "company": "ОшТУ",
+      "position": "fbfb",
+      "type": "internship",
+      "date_start": "2026-02",
+      "date_end": "2026-05",
+      "description": "xgnfg"
+    }
+  ],
+  "portfolio_status": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "status": "verified"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "status": "employed"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "status": "verified"
+    }
+  ],
+  "_counters": {
+    "users": 4,
+    "profiles": 3,
+    "portfolio_status": 3,
+    "education": 3,
+    "skills": 3,
+    "projects": 3,
+    "achievements": 3,
+    "experience": 3
+  },
+  "_lastId": 0
+}

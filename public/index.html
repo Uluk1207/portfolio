@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PortfolioHub — Электронное портфолио студентов</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.hero { padding: 80px 0 60px; text-align: center; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--accent-light); color: var(--accent-dark); border-radius: 20px; font-size: 12px; font-weight: 500; margin-bottom: 20px; }
+.hero h1 { font-size: 40px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero p { font-size: 16px; color: var(--text2); max-width: 480px; margin: 0 auto 28px; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.stats-section { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 40px 0; }
+.stat-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; text-align: center; }
+.stat-num { font-size: 28px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0 0 60px; }
+.feature { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.feat-icon { font-size: 28px; margin-bottom: 12px; }
+.feat-title { font-weight: 600; margin-bottom: 6px; }
+.feat-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.section-h { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.section-sub { color: var(--text2); font-size: 14px; margin-bottom: 28px; }
+.students-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 60px; }
+.student-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; cursor: pointer; transition: border-color 0.15s, transform 0.15s; text-decoration: none; color: inherit; display: block; }
+.student-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(29,158,117,0.12); }
+.student-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.s-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; flex-shrink: 0; overflow: hidden; }
+.s-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.student-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.student-info p { font-size: 12px; color: var(--text2); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; min-height: 22px; }
+.skill-tag { font-size: 11px; padding: 2px 8px; background: var(--bg3); border-radius: 10px; color: var(--text2); }
+.card-footer-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text3); border-top: 1px solid var(--border); padding-top: 10px; }
+.empty-students { grid-column: 1/-1; text-align: center; padding: 50px 20px; color: var(--text3); }
+.empty-students .ei { font-size: 48px; margin-bottom: 12px; }
+.empty-students p { font-size: 14px; margin-bottom: 16px; }
+.skeleton { background: var(--bg3); border-radius: 6px; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+.sk-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+@media (max-width: 768px) { .stats-section, .features, .students-grid { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 28px; } }
+@media (max-width: 480px) { .stats-section, .features, .students-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="/"><div class="brand-icon">📁</div>PortfolioHub</a>
+  <div class="navbar-menu">
+    <button class="theme-btn" id="theme-btn">🌙</button>
+    <div id="nav-user" style="display:none;align-items:center;gap:8px;">
+      <span class="nav-user-name" style="font-size:13px;color:var(--text2)"></span>
+      <a href="/dashboard" class="nav-btn">Кабинет</a>
+      <button id="nav-logout" class="nav-btn">Выйти</button>
+    </div>
+    <a id="nav-login" href="/login" class="nav-btn">Войти</a>
+    <a id="nav-register" href="/register" class="nav-btn primary">Регистрация</a>
+  </div>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <div class="hero-badge">✨ Электронное портфолио</div>
+    <h1>Создайте портфолио, которое заметят</h1>
+    <p>Храните проекты, навыки и достижения в одном месте. Покажите себя работодателям и преподавателям.</p>
+    <div class="hero-actions">
+      <a href="/register" class="btn btn-primary">Создать портфолио →</a>
+      <a href="#examples" class="btn btn-outline">Смотреть примеры</a>
+    </div>
+  </section>
+
+  <div class="stats-section">
+    <div class="stat-box"><div class="stat-num" id="stat-students">—</div><div class="stat-label">Студентов</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-projects">—</div><div class="stat-label">Проектов</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-verified">—</div><div class="stat-label">Подтверждено</div></div>
+    <div class="stat-box"><div class="stat-num" id="stat-employed">—</div><div class="stat-label">Трудоустроены</div></div>
+  </div>
+
+  <h2 class="section-h" id="examples">Примеры портфолио</h2>
+  <p class="section-sub" id="examples-sub">Загрузка...</p>
+
+  <div class="students-grid" id="students-grid">
+    <!-- skeleton -->
+    <div class="sk-card"><div class="skeleton" style="height:44px;border-radius:50%;width:44px;margin-bottom:12px"></div><div class="skeleton" style="height:14px;width:70%;margin-bottom:8px"></div><div class="skeleton" style="height:11px;width:50%"></div></div>
+    <div class="sk-card"><div class="skeleton" style="height:44px;border-radius:50%;width:44px;margin-bottom:12px"></div><div class="skeleton" style="height:14px;width:60%;margin-bottom:8px"></div><div class="skeleton" style="height:11px;width:45%"></div></div>
+    <div class="sk-card"><div class="skeleton" style="height:44px;border-radius:50%;width:44px;margin-bottom:12px"></div><div class="skeleton" style="height:14px;width:75%;margin-bottom:8px"></div><div class="skeleton" style="height:11px;width:55%"></div></div>
+  </div>
+
+  <h2 class="section-h">Возможности платформы</h2>
+  <p class="section-sub">Всё что нужно для профессионального портфолио</p>
+  <div class="features">
+    <div class="feature"><div class="feat-icon">👤</div><div class="feat-title">Личный кабинет</div><div class="feat-desc">Проекты, навыки, достижения и контакты — всё в одном профиле студента</div></div>
+    <div class="feature"><div class="feat-icon">📄</div><div class="feat-title">Экспорт в PDF</div><div class="feat-desc">Скачайте готовое резюме одной кнопкой для работодателей</div></div>
+    <div class="feature"><div class="feat-icon">✅</div><div class="feat-title">Верификация</div><div class="feat-desc">Администратор проверяет и подтверждает достижения студентов</div></div>
+    <div class="feature"><div class="feat-icon">📊</div><div class="feat-title">Аналитика</div><div class="feat-desc">Статистика по студентам, проектам и направлениям подготовки</div></div>
+    <div class="feature"><div class="feat-icon">🌙</div><div class="feat-title">Тёмная тема</div><div class="feat-desc">Комфортная работа в любое время суток</div></div>
+    <div class="feature"><div class="feat-icon">📱</div><div class="feat-title">Адаптивный дизайн</div><div class="feat-desc">Работает на смартфоне, планшете и компьютере</div></div>
+  </div>
+</div>
+
+<script src="/js/utils.js"></script>
+<script>
+const COLORS = ['avatar-green','avatar-blue','avatar-purple'];
+function avatarColorLocal(name) {
+  if (!name) return COLORS[0];
+  return COLORS[name.charCodeAt(0) % COLORS.length];
+}
+
+// Demo cards shown when no verified portfolios yet
+const DEMO_STUDENTS = [
+  { id:0, full_name:'Айгерим Бекова',   specialty:'Информационные технологии', course:4, skills:['Python','ML','SQL'],        project_count:7, photo:null },
+  { id:0, full_name:'Максат Дуйшенов',  specialty:'Веб-разработка',            course:3, skills:['React','Node.js','CSS'],    project_count:5, photo:null },
+  { id:0, full_name:'Зарина Асанова',   specialty:'UX/UI Дизайн',              course:4, skills:['Figma','Adobe XD','UX'],    project_count:9, photo:null },
+  { id:0, full_name:'Темир Эргешов',    specialty:'Кибербезопасность',          course:3, skills:['Linux','Python','Network'], project_count:4, photo:null },
+  { id:0, full_name:'Нурзат Осмонова',  specialty:'Экономика и IT',             course:2, skills:['Excel','1C','SQL'],         project_count:3, photo:null },
+  { id:0, full_name:'Бекзат Токтосунов',specialty:'Программная инженерия',      course:4, skills:['Java','Spring','Docker'],   project_count:6, photo:null },
+];
+
+function renderCard(s, isDemo) {
+  const initials = (s.full_name||'??').split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  const color = avatarColorLocal(s.full_name);
+  const avatarHtml = s.photo
+    ? `<div class="s-avatar"><img src="${s.photo}" alt="${s.full_name}"></div>`
+    : `<div class="s-avatar ${color}">${initials}</div>`;
+  const specLine = [s.specialty, s.course ? s.course+' курс' : ''].filter(Boolean).join(' · ');
+  const skillsHtml = (s.skills||[]).length
+    ? s.skills.map(sk=>`<span class="skill-tag">${sk}</span>`).join('')
+    : '<span style="color:var(--text3);font-size:11px;">Навыки не указаны</span>';
+  const pc = s.project_count || 0;
+  const pcLabel = pc + ' проект' + (pc===1?'':pc<5?'а':'ов');
+  const badge = isDemo
+    ? '<span class="badge badge-gray">Демо</span>'
+    : '<span class="badge badge-green">● Подтверждено</span>';
+  const href = isDemo ? '/register' : `/portfolio/${s.id}`;
+  return `
+    <a class="student-card" href="${href}">
+      <div class="student-head">
+        ${avatarHtml}
+        <div class="student-info">
+          <h4>${s.full_name}</h4>
+          <p>${specLine || 'Студент'}</p>
+        </div>
+      </div>
+      <div class="skill-tags">${skillsHtml}</div>
+      <div class="card-footer-meta">
+        <span>📁 ${pcLabel}</span>
+        ${badge}
+      </div>
+    </a>`;
+}
+
+async function loadStudents() {
+  const grid = document.getElementById('students-grid');
+  const sub  = document.getElementById('examples-sub');
+  try {
+    const data = await fetch('/api/admin/public-portfolios').then(r => r.json());
+
+    if (!Array.isArray(data) || data.length === 0) {
+      // Show demo cards
+      sub.textContent = 'Примеры портфолио студентов';
+      grid.innerHTML = DEMO_STUDENTS.map(s => renderCard(s, true)).join('');
+      return;
+    }
+
+    const cnt = data.length;
+    sub.textContent = 'Подтверждённых профилей: ' + cnt;
+    grid.innerHTML = data.map(s => renderCard(s, false)).join('');
+
+  } catch(e) {
+    // On error also show demo cards
+    sub.textContent = 'Примеры портфолио студентов';
+    const grid2 = document.getElementById('students-grid');
+    if (grid2) grid2.innerHTML = DEMO_STUDENTS.map(s => renderCard(s, true)).join('');
+  }
+}
+
+async function loadStats() {
+  try {
+    const s = await fetch('/api/admin/public-stats').then(r => r.json());
+    animateNum('stat-students', s.total_students || 0);
+    animateNum('stat-projects', s.total_projects || 0);
+    animateNum('stat-verified', s.verified || 0);
+    animateNum('stat-employed', s.employed || 0);
+  } catch(e) {
+    ['stat-students','stat-projects','stat-verified','stat-employed'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = '0';
+    });
+  }
+}
+
+function animateNum(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (target === 0) { el.textContent = '0'; return; }
+  let current = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current;
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+loadStudents();
+loadStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Публичный профиль — PortfolioHub</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+.pub-layout { max-width: 860px; margin: 32px auto; padding: 0 20px 60px; }
+.pub-header { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; display: flex; align-items: flex-start; gap: 24px; margin-bottom: 20px; }
+.pub-avatar { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; flex-shrink: 0; overflow: hidden; }
+.pub-info { flex: 1; }
+.pub-info h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.pub-info .pub-sub { font-size: 14px; color: var(--text2); margin-bottom: 12px; }
+.pub-contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.pub-contact-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); text-decoration: none; padding: 4px 10px; border: 1px solid var(--border2); border-radius: 20px; transition: all 0.15s; }
+.pub-contact-link:hover { color: var(--accent); border-color: var(--accent); }
+.pub-bio { font-size: 14px; color: var(--text2); line-height: 1.7; margin-top: 10px; }
+.pub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pub-section { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+.pub-section.full { grid-column: 1 / -1; }
+.sec-title { font-size: 14px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.pub-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.pub-item:last-child { border-bottom: none; padding-bottom: 0; }
+.pub-item-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.pub-item-sub { font-size: 12px; color: var(--text2); }
+.skill-row { display: flex; flex-direction: column; gap: 10px; }
+.skill-entry { }
+.skill-name-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.skill-pct { font-size: 11px; color: var(--text3); }
+.proj-card { background: var(--bg3); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+.proj-card:last-child { margin-bottom: 0; }
+.proj-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.proj-desc { font-size: 12px; color: var(--text2); margin-bottom: 6px; line-height: 1.5; }
+.proj-tech { font-size: 11px; color: var(--accent); }
+.ach-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ach-row:last-child { border-bottom: none; }
+.ach-icon { font-size: 20px; flex-shrink: 0; }
+.ach-body .ach-title { font-size: 13px; font-weight: 600; }
+.ach-body .ach-date { font-size: 11px; color: var(--text3); }
+.not-found { text-align: center; padding: 80px 20px; }
+.not-found .nf-icon { font-size: 60px; margin-bottom: 16px; }
+.not-found h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.not-found p { color: var(--text2); font-size: 14px; }
+@media (max-width: 640px) { .pub-header { flex-direction: column; } .pub-grid { grid-template-columns: 1fr; } .pub-section.full { grid-column: 1; } }
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="navbar-brand" href="/"><div class="brand-icon">📁</div>PortfolioHub</a>
+  <div class="navbar-menu">
+    <button class="theme-btn" id="theme-btn">🌙</button>
+    <div id="nav-user" style="display:none;align-items:center;gap:8px;">
+      <span class="nav-user-name" style="font-size:13px;color:var(--text2)"></span>
+      <a href="/dashboard" class="nav-btn">Кабинет</a>
+      <button id="nav-logout" class="nav-btn">Выйти</button>
+    </div>
+    <a id="nav-login" href="/login" class="nav-btn">Войти</a>
+    <a id="nav-register" href="/register" class="nav-btn primary">Регистрация</a>
+  </div>
+</nav>
+
+<div class="pub-layout" id="pub-layout">
+  <div style="text-align:center;padding:60px 20px;color:var(--text3);font-size:14px;">Загрузка профиля...</div>
+</div>
+
+<script src="/js/utils.js"></script>
+<script>
+const userId = window.location.pathname.split('/').pop();
+const typeMap = { certificate:'📜', diploma:'🎓', award:'🏅', competition:'🏆' };
+const expTypeMap = { internship:'Стажировка', practice:'Практика', 'part-time':'Частичная занятость', volunteer:'Волонтёрство' };
+const projTypeMap = { course:'Курсовая', diploma:'Диплом', lab:'Лаб. работа', personal:'Личный', team:'Командный' };
+const catMap = { programming:'💻', framework:'🔧', design:'🎨', database:'🗄', other:'📌' };
+
+async function loadProfile() {
+  const layout = document.getElementById('pub-layout');
+  try {
+    const data = await apiFetch('/portfolio/public/' + userId);
+    const p = data.profile || {};
+    const name = p.full_name || 'Студент';
+    const initials = avatarInitials(name);
+    const color = avatarColor(name);
+
+    const edu = (data.education || []);
+    const skills = (data.skills || []);
+    const projects = (data.projects || []);
+    const achievements = (data.achievements || []);
+    const experience = (data.experience || []);
+
+    layout.innerHTML = `
+      <div class="pub-header">
+        <div class="pub-avatar ${color}" id="pub-avatar-el">
+          ${p.photo
+            ? '<img src="' + p.photo + '" alt="Фото" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+            : initials}
+        </div>
+        <div class="pub-info">
+          <h1>${name}</h1>
+          <div class="pub-sub">
+            ${edu[0] ? edu[0].specialty + (edu[0].institution ? ' · ' + edu[0].institution : '') : ''}
+            ${p.city ? ' · 📍 ' + p.city : ''}
+          </div>
+          <div>${statusBadge(data.status?.status || 'draft')}</div>
+          ${p.bio ? `<div class="pub-bio">${p.bio}</div>` : ''}
+          <div class="pub-contacts">
+            ${p.github ? `<a class="pub-contact-link" href="${p.github}" target="_blank">🐙 GitHub</a>` : ''}
+            ${p.linkedin ? `<a class="pub-contact-link" href="${p.linkedin}" target="_blank">💼 LinkedIn</a>` : ''}
+            ${p.telegram ? `<a class="pub-contact-link" href="https://t.me/${p.telegram.replace('@','')}" target="_blank">✈️ Telegram</a>` : ''}
+            ${p.phone ? `<a class="pub-contact-link" href="tel:${p.phone}">📞 ${p.phone}</a>` : ''}
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-grid">
+        ${edu.length ? `
+        <div class="pub-section">
+          <div class="sec-title">🎓 Образование</div>
+          ${edu.map(e => `
+            <div class="pub-item">
+              <div class="pub-item-title">${e.institution || ''}</div>
+              <div class="pub-item-sub">${e.specialty || ''}</div>
+              <div class="pub-item-sub">${e.course ? e.course+' курс' : ''} · ${e.year_start||''}–${e.year_end||''}</div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${skills.length ? `
+        <div class="pub-section">
+          <div class="sec-title">⚡ Навыки</div>
+          <div class="skill-row">
+            ${skills.map(s => `
+              <div class="skill-entry">
+                <div class="skill-name-row">
+                  <span>${catMap[s.category]||'📌'} ${s.name}</span>
+                  <span class="skill-pct">${s.level}%</span>
+                </div>
+                <div class="skill-bar"><div class="skill-fill" style="width:${s.level}%"></div></div>
+              </div>`).join('')}
+          </div>
+        </div>` : ''}
+
+        ${experience.length ? `
+        <div class="pub-section">
+          <div class="sec-title">💼 Практика и опыт</div>
+          ${experience.map(e => `
+            <div class="pub-item">
+              <div class="pub-item-title">${e.position} — ${e.company}</div>
+              <div class="pub-item-sub">${expTypeMap[e.type]||e.type} · ${e.date_start||''} – ${e.date_end||'н.в.'}</div>
+              ${e.description ? `<div class="pub-item-sub" style="margin-top:4px;">${e.description}</div>` : ''}
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${achievements.length ? `
+        <div class="pub-section">
+          <div class="sec-title">🏆 Достижения</div>
+          ${achievements.map(a => `
+            <div class="ach-row">
+              <div class="ach-icon">${typeMap[a.type]||'🏅'}</div>
+              <div class="ach-body">
+                <div class="ach-title">${a.title}</div>
+                ${a.date ? `<div class="ach-date">${a.date}</div>` : ''}
+                ${a.description ? `<div class="ach-date">${a.description}</div>` : ''}
+              </div>
+            </div>`).join('')}
+        </div>` : ''}
+
+        ${projects.length ? `
+        <div class="pub-section full">
+          <div class="sec-title">📁 Проекты</div>
+          ${projects.map(pr => `
+            <div class="proj-card">
+              <div class="proj-title">📁 ${pr.title} <span class="badge badge-blue" style="font-size:10px;">${projTypeMap[pr.type]||pr.type}</span></div>
+              ${pr.description ? `<div class="proj-desc">${pr.description}</div>` : ''}
+              ${pr.technologies ? `<div class="proj-tech">🛠 ${pr.technologies}</div>` : ''}
+              ${pr.url ? `<a href="${pr.url}" target="_blank" style="font-size:11px;color:var(--info);margin-top:6px;display:inline-block;">🔗 Открыть проект</a>` : ''}
+            </div>`).join('')}
+        </div>` : ''}
+      </div>`;
+  } catch(e) {
+    layout.innerHTML = `
+      <div class="not-found">
+        <div class="nf-icon">🔍</div>
+        <h2>Профиль не найден</h2>
+        <p>Портфолио ещё не опубликовано или не существует.</p>
+        <a href="/" class="btn btn-outline" style="margin-top:20px;">← На главную</a>
+      </div>`;
+  }
+}
+
+loadProfile();
+</script>
+</body>
+</html>
